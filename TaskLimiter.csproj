@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<RootNamespace>$(MSBuildProjectName)</RootNamespace>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	</PropertyGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="copy bin\debug\net9.0\TaskLimiter.dll C:\Users\羽学\Desktop\Beta\ServerPlugins&#xD;&#xA;copy bin\debug\net9.0\TaskLimiter.pdb C:\Users\羽学\Desktop\Beta\ServerPlugins&#xD;&#xA;rd /s /q &quot;C:\Users\羽学\Desktop\Beta\tshock\任务进度锁\&quot;&#xD;&#xA;taskkill /F /IM TShock.Server.exe" />
+	</Target>
+
+	<ItemGroup>
+	  <PackageReference Include="TShock" Version="6.1.0" />
+	</ItemGroup>
+
+</Project>
